@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>REVANST · Digital Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Tenor+Sans&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style>
+:root{--bg:#F4F8FF;--ice:#DCE9FE;--rog:#B0D0FD;--pb:#85B7FC;--ink:#1E2634;--mute:#5A6578;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--ink);font-family:'Manrope',system-ui,sans-serif;font-weight:400;overflow-x:hidden;margin:0}
+body,body *{font-family:'Manrope',sans-serif !important}
+body h1,body h2,body h3,body .logo{font-family:'Tenor Sans',Georgia,serif !important;font-weight:400;font-style:normal;color:var(--ink)}
+p,.mute{color:var(--mute)}
+.aura{position:absolute;border-radius:9999px;filter:blur(130px) saturate(1.4);pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:70rem;margin:0 auto;padding:0 1.5rem}
+@media (min-width:1536px){html{font-size:1.062rem}.wrap{max-width:min(82rem,84vw)}}
+@media (min-width:1920px){html{font-size:1.188rem}.aura{transform:scale(1.35)}}
+@media (min-width:2400px){html{font-size:1.375rem}.wrap{max-width:min(90rem,80vw)}}
+@media (min-width:3000px){html{font-size:1.625rem}}
+.ease{transition:all .3s cubic-bezier(.22,1,.36,1)}
+.glass{background:rgba(255,255,255,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(133,183,252,.6);border-radius:24px}
+.card{display:flex;flex-direction:column;padding:0.625rem;cursor:pointer}
+.card>:not(.mat){margin-left:10px;margin-right:10px}
+.card>div:last-child{margin-bottom:8px}
+.card:hover{transform:translateY(-4px);border-color:var(--pb);box-shadow:0 16px 36px -10px rgba(159,198,252,.45)}
+.mat{background:rgba(214,230,253,.75);padding:0.375rem;border-radius:14px}
+.shot{aspect-ratio:16/11;border-radius:10px;border:1px solid rgba(30,38,52,.08);background:rgba(255,255,255,.7);overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;font-size:0.8125rem;color:var(--mute);padding:0}
+.shot span{padding:1rem}
+.shot img{width:100%;height:100%;object-fit:contain;object-position:center;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.card:hover .shot img{transform:scale(1.03)}
+.tag{display:inline-block;font-size:0.75rem;font-weight:500;color:var(--ink);background:var(--ice);border:1px solid rgba(159,198,252,.45);border-radius:9999px;padding:0.25rem 0.75rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;font-size:0.875rem;font-weight:500;border-radius:9999px;padding:0.6875rem 1.375rem;border:1px solid rgba(159,198,252,.7);color:var(--ink);background:transparent;cursor:pointer}
+.btn:hover{transform:translateY(-2px);border-color:var(--pb);box-shadow:0 12px 28px -10px rgba(159,198,252,.55)}
+.btn-dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn-dark:hover{border-color:var(--ink);box-shadow:0 12px 28px -10px rgba(30,38,52,.4)}
+.chip{font-size:0.875rem;font-weight:500;border-radius:9999px;padding:0.5rem 1.125rem;border:1px solid rgba(159,198,252,.45);background:rgba(255,255,255,.6);color:var(--mute);cursor:pointer}
+.chip:hover{border-color:var(--pb);color:var(--ink)}
+.chip.on{background:var(--ice);border-color:var(--pb);color:var(--ink)}
+.soon{grid-column:1/-1;text-align:center;padding:2.5rem 1.5rem;border:1px solid rgba(159,198,252,.45);border-radius:24px;background:rgba(228,237,252,.35);color:var(--mute)}
+.navl{font-size:0.875rem;color:var(--mute)}.navl:hover{color:var(--ink)}
+.orb *{vector-effect:non-scaling-stroke}
+.plate{position:absolute;z-index:2;font-size:0.875rem;font-weight:500;color:var(--ink);padding:0.625rem 1.125rem;border-radius:16px;background:rgba(255,255,255,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(159,198,252,.55)}
+#m-shot{aspect-ratio:16/11}
+#m-shot img{object-fit:contain;object-position:center}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:9999px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.88);border:1px solid rgba(159,198,252,.6);color:var(--ink);cursor:pointer}
+.car-btn:hover{border-color:var(--pb)}
+.dot{width:7px;height:7px;border-radius:9999px;background:var(--rog);border:0;padding:0;cursor:pointer;transition:all .3s cubic-bezier(.22,1,.36,1)}
+.dot.on{background:var(--ink);width:20px}
+.bl li{position:relative;padding-left:14px;font-size:0.875rem;line-height:1.6;color:var(--mute)}
+.bl li::before{content:'';position:absolute;left:0;top:.7em;width:4px;height:4px;border-radius:9999px;background:var(--pb)}
+.faq-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.22,1,.36,1)}
+.faq-b>div{overflow:hidden;min-height:0}
+.faq.open .faq-b{grid-template-rows:1fr}
+.faq .pl{transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.faq.open .pl{transform:rotate(45deg)}
+#modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:1.25rem;background:rgba(30,38,52,.28);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#modal.show{display:flex;animation:fi .25s ease}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.focus-ring:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--pb);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ШАПКА -->
+<header class="sticky top-0 z-40" style="background:rgba(250,251,253,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(159,198,252,.35);top:0;padding-top:env(safe-area-inset-top,0px)">
+  <div class="wrap flex items-center justify-between h-16">
+    <a href="#top" class="flex items-baseline gap-3">
+      <span class="logo text-xl tracking-wide">REVANST</span>
+      <span class="hidden sm:inline text-[0.625rem] tracking-[0.2em] mute">DIGITAL SYSTEMS</span>
+    </a>
+    <nav class="hidden md:flex gap-8">
+      <a class="navl ease" href="#free">Бесплатно</a>
+      <a class="navl ease" href="#catalog">Каталог</a>
+      <a class="navl ease" href="#about">О проекте</a>
+      <a class="navl ease" href="#faq">Вопросы</a>
+    </nav>
+    <a href="#catalog" class="btn ease" style="padding:0.5625rem 1.125rem">Выбрать шаблон</a>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="relative">
+  <div class="aura" style="width:560px;height:560px;background:#B0D0FD;opacity:.95;top:-120px;left:-160px"></div>
+  <div class="aura" style="width:520px;height:520px;background:#85B7FC;opacity:.6;top:60px;right:-180px"></div>
+  <div class="aura" style="width:480px;height:380px;background:#E4EDFC;opacity:.8;top:300px;left:30%"></div>
+  <div class="wrap pt-20 pb-24 md:pt-28 md:pb-32 grid md:grid-cols-12 gap-12 items-center">
+   <div class="md:col-span-7">
+    <span class="inline-block text-sm rounded-full px-4 py-1.5 mb-8" style="background:rgba(255,255,255,.7);border:1px solid rgba(159,198,252,.55);color:var(--mute)">Notion · Google Таблицы · Гайды</span>
+    <h1 class="text-5xl md:text-7xl leading-[1.08] max-w-3xl">Все для порядка в твоей жизни</h1>
+    <p class="mt-8 max-w-xl text-base md:text-lg leading-relaxed">Шаблоны Notion, Google Таблицы и PDF-гайды для учебы, личных проектов и повседневных дел. Чтобы нужная информация всегда лежала на своем месте, а не в десятках открытых вкладок.</p>
+    <div class="mt-10 flex flex-wrap gap-3">
+      <a href="#catalog" class="btn btn-dark ease">Смотреть каталог</a>
+      <a href="#free" class="btn ease">Попробовать бесплатно</a>
+    </div>
+   </div>
+   <!-- Абстрактная композиция из орбит -->
+   <div class="hidden md:block md:col-span-5">
+    <div class="relative mx-auto w-full max-w-[26rem] aspect-square">
+     <div class="aura" style="inset:14%;background:#B0D0FD;opacity:.95"></div>
+     <svg class="orb absolute inset-0 w-full h-full" viewBox="0 0 400 400" fill="none" stroke="rgba(159,198,252,0.5)" stroke-width="1" aria-hidden="true">
+      <circle cx="200" cy="200" r="185"/><circle cx="200" cy="200" r="120"/><circle cx="140" cy="188" r="110"/><circle cx="262" cy="214" r="110"/><circle cx="200" cy="290" r="70"/>
+     </svg>
+    </div>
+   </div>
+  </div>
+</section>
+
+<!-- БЕСПЛАТНО -->
+<section id="free" class="relative py-20">
+  <div class="aura" style="width:480px;height:480px;background:#C2DBFC;opacity:.45;right:-140px;top:0"></div>
+  <div class="wrap">
+    <div class="flex flex-wrap items-end justify-between gap-6 mb-10">
+      <h2 class="text-3xl md:text-4xl">Попробуй бесплатно</h2>
+      <div class="flex flex-wrap gap-2 filters" data-target="free-grid"></div>
+    </div>
+    <div id="free-grid" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+  </div>
+</section>
+
+<!-- КАТАЛОГ -->
+<section id="catalog" class="relative py-20">
+  <div class="aura" style="width:560px;height:460px;background:#9FC6FC;opacity:.35;left:-200px;top:40px"></div>
+  <div class="aura" style="width:480px;height:400px;background:#E4EDFC;opacity:.8;right:-100px;bottom:0"></div>
+  <div class="wrap">
+    <div class="flex flex-wrap items-end justify-between gap-6 mb-10">
+      <h2 class="text-3xl md:text-4xl">Готовые системы</h2>
+      <div class="flex flex-wrap gap-2 filters" data-target="catalog-grid"></div>
+    </div>
+    <div id="catalog-grid" class="grid gap-6 grid-cols-1 lg:grid-cols-3"></div>
+  </div>
+</section>
+
+<!-- О ПРОЕКТЕ -->
+<section id="about" class="relative py-10 md:py-14">
+  <div class="aura" style="width:420px;height:300px;background:#B0D0FD;opacity:.7;left:-120px;top:0"></div>
+  <div class="aura" style="width:380px;height:280px;background:#DCE9FE;opacity:.95;right:-80px;bottom:0"></div>
+  <div class="wrap">
+  <div class="glass p-6 md:p-10 grid gap-6 md:grid-cols-12 items-center">
+    <h2 class="text-3xl md:text-4xl leading-[1.15] md:col-span-4">Зачем я создаю эти системы</h2>
+    <div class="md:col-span-8 space-y-4 leading-relaxed md:border-l md:pl-10" style="border-color:rgba(133,183,252,.6)">
+      <p class="text-lg leading-snug" style="color:var(--ink)">Мне спокойнее, когда у информации есть свое место. Я тревожный человек, и когда нужные ссылки, конспекты и списки разбросаны по заметкам, папкам и перепискам, можно устать еще до того, как начнешь само дело.</p>
+      <p class="text-[0.9375rem]">Revanst появился из желания сделать пространство вокруг понятнее и поделиться этим подходом. Здесь шаблоны Notion, таблицы, чек-листы и гайды. Я не пытаюсь сделать из каждого идеального планировщика: важно, чтобы можно было открыть шаблон, быстро внести запись и вернуться к своим делам, не тратя часы на настройку.</p>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- ВОПРОСЫ -->
+<section id="faq" class="relative py-20">
+  <div class="aura" style="width:460px;height:380px;background:#C2DBFC;opacity:.4;left:-120px;top:0"></div>
+  <div class="wrap grid gap-10 md:grid-cols-12">
+    <h2 class="text-3xl md:text-4xl md:col-span-4">Частые вопросы</h2>
+    <div class="md:col-span-8" id="faq-list" style="border-top:1px solid rgba(159,198,252,.6)"></div>
+  </div>
+</section>
+
+<!-- ОБРАТНАЯ СВЯЗЬ -->
+<section class="relative py-12">
+  <div class="aura" style="width:520px;height:360px;background:#9FC6FC;opacity:.35;right:-100px;top:20px"></div>
+  <div class="wrap grid gap-6 md:grid-cols-2">
+    <div class="glass p-6 flex flex-col items-start">
+      <h3 class="text-xl mb-2">Нужна помощь с выбором?</h3>
+      <p class="text-sm leading-relaxed mb-5">Напиши мне в Telegram, если сомневаешься, подойдет ли шаблон под твои задачи, или есть вопрос по оплате.</p>
+      <!-- Ссылка на личные сообщения в Telegram: замени #tg-dm на https://t.me/твой_ник -->
+      <a id="tg-dm" href="#tg-dm" class="btn btn-dark ease mt-auto" style="padding:0.5625rem 1.125rem">Написать в Telegram</a>
+    </div>
+    <div class="glass p-6 flex flex-col items-start">
+      <h3 class="text-xl mb-2">Следить за обновлениями</h3>
+      <p class="text-sm leading-relaxed mb-5">В канале делюсь процессом создания новых систем, идеями для порядка и бесплатными материалами.</p>
+      <!-- Ссылка на Telegram-канал: замени #tg-channel на https://t.me/название_канала -->
+      <div class="flex flex-wrap gap-2 mt-auto">
+        <a id="tg-channel" href="#tg-channel" class="btn ease" style="padding:0.5625rem 1.125rem">Перейти в канал</a>
+        <!-- Ссылка на Instagram: замени #ig-link на https://instagram.com/твой_ник -->
+        <a id="ig-link" href="#ig-link" class="btn ease" style="padding:0.5625rem 1.125rem">Instagram*</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ПОДВАЛ -->
+<footer class="relative mt-10" style="border-top:1px solid rgba(159,198,252,.45)">
+  <div class="wrap py-12 flex flex-col gap-6">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <span class="logo text-xl tracking-wide">REVANST</span>
+      <div class="flex gap-6 text-sm">
+        <a class="navl ease" href="#offer">Публичная оферта</a>
+        <a class="navl ease" href="#privacy">Политика конфиденциальности</a>
+      </div>
+    </div>
+    <p class="text-xs">Самозанятая Крючкова Анастасия Андреевна · ИНН: 252000231270 · Почта для связи: rev.anst@mail.ru
+    <p class="text-[0.6875rem] leading-relaxed">*Meta Platforms Inc. (владелец Instagram) признана экстремистской организацией и запрещена на территории РФ.</p>
+  </div>
+</footer>
+
+<!-- МОДАЛЬНОЕ ОКНО -->
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
+  <div class="glass relative w-full max-w-3xl max-h-[92vh] overflow-auto p-4 md:p-5 pt-12 md:pt-12" style="background:rgba(255,255,255,.92)">
+    <button id="m-close" aria-label="Закрыть" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full flex items-center justify-center ease" style="background:rgba(228,237,252,.9);border:1px solid rgba(159,198,252,.6);color:var(--ink)">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 1l12 12M13 1L1 13"/></svg>
+    </button>
+    <div class="grid gap-6">
+    <div>
+      <div class="mat relative">
+        <div class="shot" id="m-shot"></div>
+        <button type="button" id="c-prev" class="car-btn" style="left:26px" aria-label="Назад"><svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M7 1L1 7l6 6"/></svg></button>
+        <button type="button" id="c-next" class="car-btn" style="right:26px" aria-label="Вперед"><svg width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 1l6 6-6 6"/></svg></button>
+      </div>
+      <div id="m-dots" class="flex justify-center items-center gap-2 mt-4"></div>
+    </div>
+    <div>
+    <span class="tag" id="m-tag"></span>
+      <h3 id="m-title" class="text-2xl md:text-3xl mt-3"></h3>
+      <p id="m-desc" class="mt-3 text-sm leading-relaxed"></p>
+      <div id="m-blocks" class="mt-4" style="border-top:1px solid rgba(159,198,252,.45)"></div>
+    </div>
+    </div>
+    <div class="mt-6 pt-5 flex flex-wrap items-center justify-between gap-4" style="border-top:1px solid rgba(159,198,252,.6)">
+      <span id="m-price" class="text-xl font-semibold"></span>
+      <a id="m-buy" href="#" class="btn btn-dark ease"></a>
+    </div>
+  </div>
+</div>
+
+<script>
+/* КАРТИНКИ. Файлы лежат в папке img рядом с index.html.
+   В товарах можно писать путь напрямую: images: ['img/new-product-1.webp'] */
+const IMG = {
+  "hobby1": "img/hobby1.webp",
+  "hobby2": "img/hobby2.webp",
+  "lib1": "img/lib1.webp",
+  "lib2": "img/lib2.webp",
+  "lib3": "img/lib3.webp",
+  "lang1": "img/lang1.webp",
+  "lang2": "img/lang2.webp",
+  "lang3": "img/lang3.webp",
+  "lang4": "img/lang4.webp",
+  "gift1": "img/gift1.webp",
+  "gift2": "img/gift2.webp",
+  "gift3": "img/gift3.webp",
+  "gift4": "img/gift4.webp",
+  "gift5": "img/gift5.webp"
+};
+</script>
+<script>
+/* =====================================================================
+   БАЗА ТОВАРОВ
+   Чтобы добавить новый шаблон, скопируй один блок { ... }, вставь его
+   в список ниже (через запятую) и поменяй значения.
+
+   cat   : 'notion' | 'sheets' | 'pdf'   (категория для фильтров)
+   free  : true  = раздел «Бесплатно», false = раздел «Каталог»
+   price : число в рублях (для бесплатных 0)
+   images: список скриншотов для карусели в попапе, например ['img/a.webp', 'img/b.webp'].
+           Первый показывается на карточке. Пустой список [] даст заглушку.
+   inside, features: списки коротких строк (блоки «Что внутри» и «Возможности»).
+   forWhom, formatAndTerms: строка или список строк (блоки «Кому подойдет» и «Формат и условия»).
+   link  : ссылка на оплату или на бесплатную выдачу.
+           Пока стоят заглушки #pay-link и #free-link.
+           Замени на настоящий адрес, например 'https://your-pay.ru/lang'
+   ===================================================================== */
+const PRODUCTS = [
+  {
+    id: 'hobby-space',
+    cat: 'notion',
+    free: true,
+    title: 'Пространство увлечений',
+    desc: 'Место для идей и хобби, которые давно хотелось попробовать. Сохраняй вдохновение, отмечай, что уже попробовано, и собирай свою коллекцию занятий.',
+    price: 0,
+    images: [IMG.hobby1, IMG.hobby2],
+    lead: "Бесплатный шаблон Notion для идей и хобби. Помогает сохранять вдохновение, выбирать новое занятие из каталога по категориям и вести список увлечений без планов и дедлайнов.",
+    inside: ["С чего начать: навигация по категориям, чтобы подобрать занятие, если конкретной идеи пока нет.", "Каталог хобби: база направлений для вдохновения, чтобы не придумывать список с нуля.", "Хочу попробовать: идеи, которые зацепили, но до которых пока не дошли руки.", "Мои увлечения: текущие занятия со спокойными статусами «Пробую», «Занимаюсь регулярно», «Занимаюсь иногда» и «Отложено».", "Карточки увлечений: личная страница для каждого занятия с заметками, фотографиями, ссылками и списками материалов, например инструментов для рисования или маршрутов для походов."],
+    features: ["Искать идеи для отдыха и творчества по готовому каталогу.", "Сохранять находки из соцсетей в «Хочу попробовать», чтобы они не терялись в закладках.", "Менять статусы и ставить хобби на паузу без чувства вины и жестких трекеров.", "Хранить ссылки, референсы, фото и списки покупок внутри карточки увлечения."],
+    forWhom: ["Тем, кто хочет попробовать новое хобби, но еще не выбрал направление.", "Тем, кто сохраняет интересные идеи и потом о них забывает.", "Тем, у кого сразу несколько увлечений и материалы по ним хочется хранить отдельно от работы и учебы."],
+    formatAndTerms: ["Шаблон полностью бесплатный и работает в Notion, хватит бесплатного тарифа.", "После нажатия на кнопку придет ссылка для копирования страницы в твой аккаунт, дальше настраивай ее как удобно."],
+    link: '#free-link' // сюда вставь ссылку на бесплатный шаблон
+  },
+  {
+    id: 'language-system',
+    cat: 'notion',
+    free: false,
+    title: 'Языковая система',
+    desc: 'Личный словарь, конспекты правил и трекер занятий. Помогает не терять записи по языку, следить за прогрессом и вовремя повторять пройденный материал.',
+    price: 499,
+    images: [IMG.lang1, IMG.lang2, IMG.lang3, IMG.lang4],
+    lead: "Шаблон Notion для изучения одного или нескольких языков: словарь с интервальным повторением, конспекты правил, календарь занятий и база полезных материалов.",
+    inside: ["Мои языки: карточка для каждого языка с уровнем, целью и статусом изучения.", "Мои занятия: календарь уроков и практики, привязанный к конспектам и материалам.", "Словарь: слова с переводом, произношением и частью речи. Дата повторения считается сама.", "Конспекты: правила и заметки с повторением через интервалы от одного дня до года.", "Полезные ресурсы: книги, видео, подкасты и сайты с фильтрами по навыкам (аудирование, чтение, грамматика, лексика) и статусам.", "Блок «Повторение»: на главной видно, какие слова и конспекты пора освежить."],
+    features: ["Вести несколько языков параллельно: словари, занятия и заметки не смешиваются.", "Не искать вручную, что пора повторить: нужные слова и правила сами попадают на главную.", "Привязывать каждый урок в календаре к конспекту и материалу, по которому шло занятие."],
+    forWhom: ["Тем, кто учит язык сам и хочет навести порядок в записях.", "Тем, кто занимается с репетитором или на курсах и ведет цифровой конспект.", "Тем, кто сохраняет новые слова в заметки, но потом не возвращается к ним."],
+    formatAndTerms: ["Работает в Notion, хватит бесплатного тарифа.", "После оплаты на почту придет ссылка для копирования страницы и подробная инструкция.", "Курса и готовых уроков внутри нет: ты наполняешь систему своими записями.", "Повторение работает на формулах и фильтрах Notion, push-уведомлений нет."],
+    link: '#pay-link' // сюда вставь ссылку на оплату
+  },
+  {
+    id: 'digital-library',
+    cat: 'notion',
+    free: false,
+    title: 'Личная цифровая библиотека',
+    desc: 'Архив для книг: списки на будущее, заметки во время чтения, любимые цитаты и личные впечатления. Все структурировано, чтобы легко найти нужную книгу спустя время.',
+    price: 390,
+    images: [IMG.lib1, IMG.lib2, IMG.lib3],
+    lead: "Шаблон Notion для книг, чтения и заметок. Помогает вести личную коллекцию, отмечать прогресс по сессиям, сохранять цитаты и незнакомые слова и видеть статистику чтения за год.",
+    inside: ["Моя библиотека: книги с обложками, авторами, сериями, оценками, данными о покупке и статусами от «Не начато» до «Прочитано».", "Сессии чтения: журнал с датой, прочитанными страницами и временем, из него считается статистика.", "Цитаты: любимые фразы и отрывки с привязкой к книге.", "Словарь: незнакомые слова из книг со значением, примером и номером страницы.", "Серии и Авторы: циклы книг и вся библиография одного писателя.", "Список желаний: отдельная полка для книг, которые хочется купить или прочитать, чтобы они не мешались с библиотекой.", "Год: книги, страницы, часы чтения и расходы на книги за год."],
+    features: ["Читать несколько книг одновременно и не путаться в статусах, датах и страницах.", "Записывать сессии чтения и смотреть, как складываются итоги года.", "Собирать цитаты и новые слова по ходу чтения с точной привязкой к книге.", "Группировать циклы по сериям и видеть, какие части уже прочитаны."],
+    forWhom: ["Тем, кто читает регулярно и хочет вести аккуратный цифровой архив книг.", "Тем, кто выписывает цитаты, мысли и новые слова.", "Тем, кому интересна статистика: страницы, время и траты на книги."],
+    formatAndTerms: ["Работает в Notion, хватит бесплатного тарифа.", "После оплаты на почту придет ссылка для копирования страницы и подробная инструкция.", "Система остается у тебя навсегда. Вести ее можно и с компьютера, и с телефона, чтобы быстро записать цитату или сессию на ходу."],
+    link: '#pay-link' // сюда вставь ссылку на оплату
+  },
+  {
+    id: 'gift-planner',
+    cat: 'sheets',
+    free: false,
+    title: 'Планирование подарков',
+    desc: 'Помогает готовиться к праздникам заранее, без суеты в последний день. Здесь удобно записывать важные даты, сохранять идеи подарков для близких и следить за бюджетом.',
+    price: 249,
+    images: [IMG.gift1, IMG.gift2, IMG.gift3, IMG.gift4, IMG.gift5],
+    lead: "Таблица Google Sheets для планирования подарков на весь год. Помогает хранить важные даты, записывать интересы близких, собирать идеи и следить за бюджетом без суеты в последний день.",
+    inside: ["Главная: сводка по ближайшим событиям, статусам подарков и расходам, сразу видно, к какому празднику пора готовиться.", "Получатели: карточки близких с датами рождения, интересами и ссылками на вишлисты.", "Календарь событий: дни рождения, Новый год, годовщины и любые личные поводы с получателем и бюджетом.", "Идеи и подарки: варианты для каждого события с категорией, статусом покупки, плановой и реальной ценой.", "Бюджет: пополнения, запланированные траты и оплаченные покупки учитываются отдельно, поэтому планы не путаются с реальным остатком.", "Инструкция: описание всех листов и логики работы с ними."],
+    features: ["Один раз заполнить данные о человеке и использовать их для всех праздников года.", "Сохранять несколько идей подарка для одного человека и выбрать подходящую позже.", "Видеть разницу между запланированной суммой и тем, сколько потрачено на самом деле.", "Работать на обычных формулах, без скриптов, макросов и расширений."],
+    forWhom: ["Тем, кто поздравляет близких, друзей и коллег в течение года и хочет готовиться заранее.", "Тем, кто сохраняет хорошие идеи подарков, но потом забывает, где они записаны и для кого.", "Тем, кто хочет держать бюджет на праздники под контролем в привычных Google Таблицах."],
+    formatAndTerms: ["Работает в Google Таблицах, нужен только бесплатный аккаунт Google.", "После оплаты на почту придет ссылка на копию таблицы и подробная инструкция.", "Файл остается у тебя навсегда. Расчеты на стандартных формулах, таблица работает и на компьютере, и на телефоне."],
+    link: '#pay-link' // сюда вставь ссылку на оплату
+  }
+];
+
+const CATS = [
+  { key: 'all', label: 'Все' },
+  { key: 'notion', label: 'Notion' },
+  { key: 'sheets', label: 'Google Таблицы' },
+  { key: 'pdf', label: 'PDF-гайды' }
+];
+const PLATFORM = { notion: 'Notion', sheets: 'Google Таблицы', pdf: 'PDF-гайд' };
+const priceText = p => p.free ? 'Бесплатно · 0 ₽' : p.price + ' ₽';
+const shotHTML = (p, i = 0) => (p.images && p.images[i])
+  ? '<img src="' + p.images[i] + '" alt="Скриншот: ' + p.title + '">'
+  : '<span>Скриншот: ' + p.title + '</span>';
+
+function cardHTML(p) {
+  return '<article class="glass card ease" data-id="' + p.id + '" tabindex="0">' +
+    '<div class="mat"><div class="shot">' + shotHTML(p) + '</div></div>' +
+    '<div class="mt-5 flex items-center justify-between gap-3"><span class="tag">' + PLATFORM[p.cat] + '</span>' +
+    '<span class="text-sm mute">' + priceText(p) + '</span></div>' +
+    '<h3 class="text-xl mt-4">' + p.title + '</h3>' +
+    '<p class="text-sm leading-relaxed mt-2 mb-6">' + p.desc + '</p>' +
+    '<div class="mt-auto flex flex-wrap gap-2">' +
+    '<button type="button" class="btn ease more" data-id="' + p.id + '">Подробнее</button>' +
+    '<a href="' + p.link + '" class="btn btn-dark ease buy">' + (p.free ? 'Забрать бесплатно' : 'Купить') + '</a>' +
+    '</div></article>';
+}
+
+function renderGrid(gridId, cat) {
+  const isFree = gridId === 'free-grid';
+  const list = PRODUCTS.filter(p => p.free === isFree && (cat === 'all' || p.cat === cat));
+  document.getElementById(gridId).innerHTML = list.length
+    ? list.map(cardHTML).join('')
+    : '<div class="soon">Скоро здесь появятся новые материалы</div>';
+}
+
+// Фильтры
+document.querySelectorAll('.filters').forEach(box => {
+  const gridId = box.dataset.target;
+  box.innerHTML = CATS.map((c, i) => '<button type="button" class="chip ease' + (i ? '' : ' on') + '" data-cat="' + c.key + '">' + c.label + '</button>').join('');
+  box.addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    box.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b));
+    renderGrid(gridId, b.dataset.cat);
+  });
+  renderGrid(gridId, 'all');
+});
+
+// Модальное окно
+const modal = document.getElementById('modal');
+let lastFocus = null, cur = null, idx = 0;
+const BLOCKS = [['Что внутри', 'inside'], ['Возможности', 'features'], ['Кому подойдет', 'forWhom'], ['Формат и условия использования', 'formatAndTerms']];
+function blocksHTML(p) {
+  return BLOCKS.map(([t, k]) => '<section class="bl" style="padding:0.875rem 0;border-bottom:1px solid rgba(159,198,252,.45)"><h4 class="text-sm font-semibold mb-2">' + t + '</h4><ul class="space-y-1">' + [].concat(p[k] || []).map(x => '<li>' + x + '</li>').join('') + '</ul></section>').join('');
+}
+function showSlide(i) {
+  const n = (cur.images || []).length;
+  idx = n ? ((i % n) + n) % n : 0;
+  document.getElementById('m-shot').innerHTML = shotHTML(cur, idx);
+  document.querySelectorAll('#m-dots .dot').forEach((d, k) => d.classList.toggle('on', k === idx));
+}
+function setSlides(p) {
+  cur = p;
+  const n = (p.images || []).length;
+  document.getElementById('m-dots').innerHTML = n > 1 ? p.images.map((_, k) => '<button type="button" class="dot" aria-label="Скриншот ' + (k + 1) + '" data-k="' + k + '"></button>').join('') : '';
+  ['c-prev', 'c-next'].forEach(id => document.getElementById(id).style.display = n > 1 ? 'flex' : 'none');
+  showSlide(0);
+}
+document.getElementById('c-prev').onclick = () => showSlide(idx - 1);
+document.getElementById('c-next').onclick = () => showSlide(idx + 1);
+document.getElementById('m-dots').onclick = e => { const b = e.target.closest('.dot'); if (b) showSlide(+b.dataset.k); };
+document.addEventListener('keydown', e => {
+  if (!modal.classList.contains('show')) return;
+  if (e.key === 'ArrowLeft') showSlide(idx - 1);
+  if (e.key === 'ArrowRight') showSlide(idx + 1);
+});
+function openModal(id) {
+  const p = PRODUCTS.find(x => x.id === id); if (!p) return;
+  lastFocus = document.activeElement;
+  setSlides(p);
+  document.getElementById('m-tag').textContent = PLATFORM[p.cat];
+  document.getElementById('m-price').textContent = priceText(p);
+  document.getElementById('m-title').textContent = p.title;
+  document.getElementById('m-desc').textContent = p.lead || p.desc;
+  document.getElementById('m-blocks').innerHTML = blocksHTML(p);
+  modal.firstElementChild.scrollTop = 0;
+  const buy = document.getElementById('m-buy');
+  buy.href = p.link;
+  buy.textContent = p.free ? 'Забрать бесплатно' : 'Купить';
+  modal.classList.add('show');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('m-close').focus();
+}
+function closeModal() {
+  modal.classList.remove('show');
+  document.body.style.overflow = '';
+  if (lastFocus) lastFocus.focus();
+}
+document.addEventListener('click', e => {
+  if (e.target.closest('.buy')) return; // кнопка покупки ведет по ссылке
+  const card = e.target.closest('.card');
+  if (card) openModal(card.dataset.id);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && modal.classList.contains('show')) closeModal();
+  if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('card')) openModal(e.target.dataset.id);
+});
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+document.getElementById('m-close').addEventListener('click', closeModal);
+
+// Вопросы
+const FAQ = [
+  ["Для кого подходят продукты?", "Для тех, кто хочет навести порядок в информации, учебе или повседневных делах и не хочет собирать систему с нуля. Можно выбрать только тот инструмент, который решает твою задачу."],
+  ["Нужно ли уметь пользоваться Notion?", "Нет. Внутри каждого шаблона есть понятная пошаговая инструкция: как скопировать файл к себе, как устроены разделы и куда нажимать. Базового бесплатного тарифа Notion полностью хватит."],
+  ["Можно ли пользоваться шаблонами с телефона?", "Да, шаблоны открываются с телефона, так удобно быстро записать идею или слово в словарь на ходу. Но полноценно работать, настраивать разделы и заполнять большие таблицы гораздо удобнее с компьютера или ноутбука."],
+  ["Нужен ли платный аккаунт Notion?", "Для обычного использования шаблонов, как правило, достаточно бесплатного аккаунта Notion. Если у конкретного продукта есть особые требования, они указаны в его описании."],
+  ["Как добавить шаблон Notion к себе?", "Открой ссылку на шаблон и нажми «Дублировать» (Duplicate). Войди в свой аккаунт Notion, если потребуется. Копия появится в твоем рабочем пространстве, и ты сможешь пользоваться ею там."],
+  ["Как я получу файл после оплаты?", "Сразу после оплаты на вашу почту придет письмо со ссылкой на шаблон и чек. Нужно открыть ссылку и нажать «Дублировать» в Notion (или «Создать копию» в Google Таблицах), после чего файл останется у вас навсегда."],
+  ["Можно ли менять шаблон под себя?", "Да. Можно менять названия, добавлять и удалять страницы, разделы и поля, а также перестраивать шаблон под свои задачи. Используй его так, как удобно тебе."],
+  ["Можно ли предложить идею для нового продукта?", "Да. Напиши мне в Telegram: расскажи, какую задачу должен решать продукт и чего тебе не хватает. Я смогу учитывать предложения при планировании новых материалов."]
+];
+document.getElementById('faq-list').innerHTML = FAQ.map(q =>
+  '<div class="faq" style="border-bottom:1px solid rgba(159,198,252,.6)">' +
+  '<button type="button" class="w-full flex items-center justify-between gap-6 py-6 text-left" aria-expanded="false">' +
+  '<span class="text-lg" style="font-weight:500">' + q[0] + '</span>' +
+  '<svg class="pl shrink-0" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1E2634" stroke-width="1.2"><path d="M8 1v14M1 8h14"/></svg></button>' +
+  '<div class="faq-b"><div><p class="pb-6 leading-relaxed max-w-2xl">' + q[1] + '</p></div></div></div>'
+).join('');
+document.querySelector('#faq-list .faq').classList.add('open');
+document.getElementById('faq-list').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const item = b.parentElement;
+  const open = item.classList.toggle('open');
+  b.setAttribute('aria-expanded', open);
+});
+</script>
+</body>
+</html>
