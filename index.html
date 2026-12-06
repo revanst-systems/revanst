@@ -342,7 +342,7 @@ const priceText = p => {
   if (p.free) return 'Бесплатно · 0 ₽';
   if (p.oldPrice) {
     const badge = p.discount ? '<span style="background:#E4EDFC;color:#1E2634;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:500;">' + p.discount + '</span>' : '';
-    return '<span style="display:inline-flex;align-items:center;gap:6px;">' + badge + '<s style="opacity:.5;font-size:12px;">' + p.oldPrice + ' ₽</s><strong style="color:var(--ink);font-weight:500;">' + p.price + ' ₽</strong></span>';
+    return '<span style="display:inline-flex;align-items:center;gap:6px;"><strong style="color:var(--ink);font-weight:500;">' + p.price + ' ₽</strong><s style="opacity:.5;font-size:12px;">' + p.oldPrice + ' ₽</s>' + badge + '</span>';
   }
   return p.price + ' ₽';
 };
